@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boost Birthday</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI,Arial;
+background:#0f172a;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.phone{
+width:390px;
+height:700px;
+background:#ece5dd;
+border-radius:18px;
+overflow:hidden;
+display:flex;
+flex-direction:column;
+box-shadow:0 20px 45px rgba(0,0,0,.45);
+}
+
+.header{
+background:#075e54;
+color:white;
+padding:16px;
+text-align:center;
+font-weight:600;
+font-size:16px;
+}
+
+.chat{
+flex:1;
+padding:14px;
+overflow-y:auto;
+display:flex;
+flex-direction:column;
+gap:10px;
+background:#e5ddd5;
+}
+
+.msg{
+max-width:85%;
+padding:10px 12px;
+border-radius:8px;
+font-size:14px;
+line-height:1.4;
+background:#dcf8c6;
+align-self:flex-end;
+position:relative;
+animation:pop .25s ease;
+}
+
+.msg:after{
+content:"";
+position:absolute;
+right:-6px;
+top:6px;
+border-width:6px;
+border-style:solid;
+border-color:#dcf8c6 transparent transparent transparent;
+}
+
+@keyframes pop{
+0%{transform:scale(.85);opacity:0}
+100%{transform:scale(1);opacity:1}
+}
+
+.meta{
+font-size:10px;
+color:#555;
+text-align:right;
+margin-top:3px;
+}
+
+.ticks{
+margin-left:4px;
+font-size:11px;
+}
+
+.typing span{
+animation:blink 1.4s infinite;
+}
+
+.typing span:nth-child(2){animation-delay:.2s}
+.typing span:nth-child(3){animation-delay:.4s}
+
+@keyframes blink{
+0%{opacity:0}
+50%{opacity:1}
+100%{opacity:0}
+}
+
+.chat img{
+width:250px;
+border-radius:10px;
+cursor:pointer;
+box-shadow:0 4px 10px rgba(0,0,0,.2);
+}
+
+.caption{
+font-size:12px;
+margin-top:4px;
+opacity:.7;
+}
+
+.prank{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#111;
+color:#00ff9d;
+display:none;
+justify-content:center;
+align-items:center;
+text-align:center;
+font-family:monospace;
+font-size:18px;
+z-index:10;
+}
+
+.viewer{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.9);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:20;
+}
+
+.viewer img{
+max-width:90%;
+max-height:90%;
+border-radius:12px;
+}
+
+/* Big Jai Babu finale */
+
+.jaiBabu{
+font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+font-size:34px;
+letter-spacing:3px;
+text-align:center;
+color:#111;
+background:#ffd54f;
+padding:12px 18px;
+border-radius:8px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+
+<div id="header" class="header">Boost 😤</div>
+
+<div id="chat" class="chat"></div>
+
+</div>
+
+<div id="prank" class="prank"></div>
+
+<div id="viewer" class="viewer" onclick="closeViewer()">
+<img id="viewerImg">
+</div>
+
+<script>
+
+const chat=document.getElementById("chat")
+
+function currentTime(){
+let d=new Date()
+let h=d.getHours()
+let m=d.getMinutes().toString().padStart(2,'0')
+return h+":"+m
+}
+
+function createMessage(text){
+
+let m=document.createElement("div")
+m.className="msg"
+
+let content=document.createElement("div")
+content.textContent=text
+
+let meta=document.createElement("div")
+meta.className="meta"
+meta.innerHTML=currentTime()+' <span class="ticks">✓</span>'
+
+m.appendChild(content)
+m.appendChild(meta)
+
+chat.appendChild(m)
+
+chat.scrollTop=chat.scrollHeight
+
+setTimeout(()=>{
+meta.innerHTML=currentTime()+' <span class="ticks">✓✓</span>'
+},1200)
+
+}
+
+const messages=[
+
+"Hey 👋",
+"So today is a very serious day 😑",
+"A certain drama machine was born today 🤦‍♂️",
+"Yes I'm talking about you 😤",
+"But fine… Happy Birthday 🎂",
+"To my BEST friend 😌",
+"Wait actually…",
+"You might be my WORST friend 😆",
+"Because you argue too much 🙄",
+"And disturb me all the time 😑",
+"But somehow",
+"You stayed through all the stupid conversations 😂",
+"So life would honestly be boring without you",
+"I prepared something for you…"
+
+]
+
+let i=0
+
+function typing(){
+
+let t=document.createElement("div")
+t.className="msg typing"
+t.innerHTML="typing<span>.</span><span>.</span><span>.</span>"
+
+chat.appendChild(t)
+
+chat.scrollTop=chat.scrollHeight
+
+return t
+}
+
+function showMessage(){
+
+if(i>=messages.length){
+startGlitch()
+return
+}
+
+let t=typing()
+
+setTimeout(()=>{
+
+t.remove()
+
+createMessage(messages[i])
+
+i++
+
+setTimeout(showMessage,1200)
+
+},1200)
+
+}
+
+/* glitch */
+
+function startGlitch(){
+
+let p=document.getElementById("prank")
+
+p.style.display="flex"
+
+p.innerHTML="Fetching data from Elon Musk 🚀"
+
+setTimeout(()=>{
+p.innerHTML="Connecting to SpaceX satellites..."
+},1500)
+
+setTimeout(()=>{
+p.innerHTML="Downloading Boost birthday memories..."
+},3000)
+
+setTimeout(()=>{
+p.innerHTML="Almost there... preparing surprise 😌"
+},4500)
+
+setTimeout(()=>{
+p.style.display="none"
+showMemories()
+},6000)
+
+}
+
+/* memories */
+
+function showMemories(){
+
+document.getElementById("header").textContent="Boost 😹"
+
+const memories=[
+
+{img:"memory1.jpg",caption:"Temple chaos 😅"},
+{img:"memory2.jpg",caption:"College day 😄"},
+{img:"memory3.jpg",caption:"Hackathon madness 🤓"}
+
+]
+
+let index=0
+
+function showImage(){
+
+if(index>=memories.length){
+showFinal()
+return
+}
+
+let container=document.createElement("div")
+container.className="msg"
+
+let image=document.createElement("img")
+image.src=memories[index].img
+image.onclick=function(){openViewer(this.src)}
+
+let caption=document.createElement("div")
+caption.className="caption"
+caption.textContent=memories[index].caption
+
+let meta=document.createElement("div")
+meta.className="meta"
+meta.innerHTML=currentTime()+' <span class="ticks">✓✓</span>'
+
+container.appendChild(image)
+container.appendChild(caption)
+container.appendChild(meta)
+
+chat.appendChild(container)
+
+chat.scrollTop=chat.scrollHeight
+
+index++
+
+setTimeout(showImage,2000)
+
+}
+
+showImage()
+
+}
+
+/* final messages */
+
+function showFinal(){
+
+let msgs=[
+
+"Once again… Happy Birthday to you Boost 🎉",
+"You are still one of my best people 😌",
+"You stood with me in my hard situations… and that means a lot.",
+"So yeah… I'm still stuck with you Boost 😹",
+"By the way… when did you accept Santhosh's proposal? 😂"
+
+]
+
+let index=0
+
+function send(){
+
+if(index>=msgs.length){
+
+showJaiBabu()
+
+return
+
+}
+
+createMessage(msgs[index])
+
+index++
+
+setTimeout(send,1500)
+
+}
+
+send()
+
+}
+
+function showJaiBabu(){
+
+let m=document.createElement("div")
+
+m.className="msg jaiBabu"
+
+m.textContent="JAI BABU ⚡🔥"
+
+chat.appendChild(m)
+
+chat.scrollTop=chat.scrollHeight
+
+}
+
+/* viewer */
+
+function openViewer(src){
+document.getElementById("viewer").style.display="flex"
+document.getElementById("viewerImg").src=src
+}
+
+function closeViewer(){
+document.getElementById("viewer").style.display="none"
+}
+
+setTimeout(showMessage,1000)
+
+</script>
+
+</body>
+</html>
